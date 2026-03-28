@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Hiba!</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffccd5, #ff6b81);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+  }
+  h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 4em;
+    margin-top: 50px;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+  }
+  .cake {
+    margin: 30px auto;
+    width: 150px;
+    height: 150px;
+    background: url('https://i.ibb.co/7QpKsCX/cake.png') no-repeat center/contain;
+    cursor: pointer;
+    animation: float 3s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+  p {
+    font-size: 1.5em;
+    max-width: 600px;
+    margin: 20px auto;
+  }
+  .hearts {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .heart {
+    position: absolute;
+    font-size: 24px;
+    animation: heart-float linear infinite;
+  }
+  @keyframes heart-float {
+    0% { transform: translateY(100vh) scale(0.5); opacity: 0.7; }
+    100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+  }
+  footer {
+    margin-top: 50px;
+    font-size: 1em;
+    color: #fff5f5;
+  }
+</style>
+</head>
+<body>
+
+<h1>Happy Birthday, Hiba! 🎉</h1>
+<div class="cake" onclick="alert('Make a wish! 🎂')"></div>
+<p>Dear Hiba, you make every day brighter. Today is all about you! 💖</p>
+
+<div class="hearts"></div>
+
+<footer>Made with 💖 by Your Name</footer>
+
+<script>
+// Generate floating hearts
+const heartsContainer = document.querySelector('.hearts');
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.style.left = Math.random() * 100 + 'vw';
+  heart.style.fontSize = (10 + Math.random() * 30) + 'px';
+  heart.innerText = '💖';
+  heart.style.animationDuration = (5 + Math.random() * 5) + 's';
+  heartsContainer.appendChild(heart);
+  setTimeout(() => heart.remove(), 10000);
+}
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
